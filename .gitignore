@@ -1,0 +1,15 @@
+.venv/
+
+.idea/
+
+__pycache__/
+
+.pytest_cache/
+
+reports/
+
+test-results/
+
+.DS_Store
+
+.env
