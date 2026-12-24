@@ -3,7 +3,6 @@ from testdata import login_data
 
 
 def test_valid_login(base_page,login_page):
-
     base_page.navigate()
     login_page.login(Login_page_locators.USERNAME_INPUT,
                     login_data.VALID_USER["username"],
