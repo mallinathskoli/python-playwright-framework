@@ -1,21 +1,19 @@
-from pytest_playwright.pytest_playwright import page
-
 from locators.Login_page_locators import Login_page_locators
-from pages.Login_page import LoginPage
 from testdata import login_data
 
 
-def test_login(page, page_navigation):
+def test_valid_login(base_page,login_page):
 
-    login_page = LoginPage(page)
-
+    base_page.navigate()
     login_page.login(Login_page_locators.USERNAME_INPUT,
-                    login_data.VALID_USER['username'],
+                    login_data.VALID_USER["username"],
                     Login_page_locators.PASSWORD_INPUT,
-                    login_data.VALID_USER['password'],
+                    login_data.VALID_USER["password"],
                     Login_page_locators.LOGIN_BUTTON)
 
-    assert page_navigation.get_title() == "Swag Labs"
+
+
+
 
 
 

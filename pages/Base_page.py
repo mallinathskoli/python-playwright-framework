@@ -18,7 +18,7 @@ class BasePage:
         return self.page.url
 
     def get_homepage(self):
-        return 
+        return self.page.title()
 
 
 

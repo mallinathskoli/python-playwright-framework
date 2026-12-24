@@ -1,12 +1,12 @@
 
 
-def test_navigate_to_url(page_navigation):
+def test_navigate_to_url(base_page):
 
-    page_navigation.navigate()
+    base_page.navigate()
 
-    assert(page_navigation.get_title()) == "Swag Labs"
+    assert(base_page.get_title()) == "Swag Labs"
 
-    assert(page_navigation.get_url())== "https://www.saucedemo.com/"
+    assert(base_page.get_url())== "https://www.saucedemo.com/"
 
 
 
