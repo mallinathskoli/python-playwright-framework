@@ -13,7 +13,13 @@ def base_page(page):
 
 
 @pytest.fixture()
-def login_page(page, base_page):
+def login_page(page):
+    # only creates the page object, no login
+    return LoginPage(page)
+
+
+@pytest.fixture()
+def logged_in_page(page, base_page):
     base_page.navigate()
     logged_in = LoginPage(page)
     logged_in.login(Login_page_locators.USERNAME_INPUT,
@@ -25,7 +31,7 @@ def login_page(page, base_page):
 
 
 @pytest.fixture()
-def home_page(page, login_page):
+def home_page(page, logged_in_page):
     return Homepage(page)
 
 
