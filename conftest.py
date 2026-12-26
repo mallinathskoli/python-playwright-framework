@@ -2,6 +2,7 @@ import pytest
 
 from locators.Login_page_locators import Login_page_locators
 from pages.Base_page import BasePage
+from pages.Cart_page import CartPage
 from pages.Home_page import Homepage
 from pages.Login_page import LoginPage
 from testdata import login_data
@@ -35,10 +36,7 @@ def home_page(page, logged_in_page):
     return Homepage(page)
 
 @pytest.fixture()
-def about_us(home_page):
-    return about
-
-
-
+def cart_page(page, home_page):
+    return CartPage(page)
 
 

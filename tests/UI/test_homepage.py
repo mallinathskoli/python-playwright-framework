@@ -1,10 +1,11 @@
+import re
+
 import pytest
 from playwright.sync_api import expect
 
 from config.config import lazy_load_title, about_url, back_url
 from locators import Login_page_locators
 from locators.Home_page_locators import Home_page_locators
-from testdata import login_data
 
 
 def test_home_page_title(home_page):
@@ -35,7 +36,7 @@ def test_logout(home_page):
 
 @pytest.mark.parametrize(
     "submenu_locator, expected_title",
-    login_data.SUBMENU_OPTIONS,
+    home_page.SUBMENU_OPTIONS,
     ids=["lazy_load", "spinner", "slider"],
 )
 def test_dynamic_submenu_redirection(home_page, submenu_locator, expected_title):
@@ -45,11 +46,10 @@ def test_dynamic_submenu_redirection(home_page, submenu_locator, expected_title)
 
 def test_dynamic_submenu_items(home_page):
     actual_items = home_page.get_dynamic_elements()
-    assert actual_items == login_data.SUBMENU_NAMES
+    assert actual_items == home_page.SUBMENU_NAMES
 
 def test_log_out(home_page):
     home_page.log_out()
-
 
 def test_about_us_page(home_page):
     home_page.about_us()
@@ -57,10 +57,15 @@ def test_about_us_page(home_page):
     home_page.page.go_back()
     expect(home_page.page).to_have_url(back_url)
 
-
-
-
-
+@pytest.mark.parametrize("product_name", [
+    "Sauce Labs Backpack",
+    "Sauce Labs Onesie",
+])
+def test_open_product(home_page, product_name):
+    home_page.click_product(product_name)
+    title = home_page.page.locator(Home_page_locators.PRODUCT_NAMES)
+    expect(title).to_have_count(1)
+    expect(title).to_have_text(product_name)
 
 
 

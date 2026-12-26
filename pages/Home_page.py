@@ -1,5 +1,6 @@
 from playwright.sync_api import Page
 
+from locators import Cart_page_locators
 from locators.Home_page_locators import Home_page_locators
 
 
@@ -16,7 +17,9 @@ class Homepage:
 
     def get_menu_count(self):
         self.open_menu()
-        return self.page.locator(Home_page_locators.MENU_ITEMS).count()
+        items = self.page.locator(Home_page_locators.MENU_ITEMS)
+        items.first.wait_for()
+        return items.count()
 
     def close_menu(self):
         role, name = Home_page_locators.MENU_ITEMS_CLOSE
@@ -39,10 +42,28 @@ class Homepage:
         self.open_menu()
         self.page.locator(Home_page_locators.LOGOUT).click()
 
-
     def about_us(self):
         self.open_menu()
         self.page.locator(Home_page_locators.ABOUT).click()
+
+    def get_product_names(self):
+        products = self.page.locator(Home_page_locators.PRODUCT_NAMES)
+        products.wait_for()
+        return products.all_inner_texts()
+
+    def click_product(self,product_name):
+        products = self.page.locator(Home_page_locators.PRODUCT_NAMES)
+        products.get_by_text(product_name, exact=True).click()
+
+    def add_to_cart(self, product_name):
+        card = self.page.locator(Home_page_locators.PRODUCT_CARDS).filter(has=self.page.get_by_text(product_name, exact=True))
+        card.get_by_role(
+            Cart_page_locators.BUTTON_ROLE,
+            name=Cart_page_locators.ADD_TO_CART_NAME,
+        ).click()
+
+
+
 
 
 
