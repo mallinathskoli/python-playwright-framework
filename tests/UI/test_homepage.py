@@ -1,6 +1,11 @@
+import pytest
 from playwright.sync_api import expect
 
+from config.config import lazy_load_title, about_url, back_url
+from locators import Login_page_locators
 from locators.Home_page_locators import Home_page_locators
+from testdata import login_data
+
 
 def test_home_page_title(home_page):
     heading = home_page.get_homepage_title()
@@ -24,7 +29,33 @@ def test_dynamic_catalog_expanding(home_page):
     home_page.page.locator(Home_page_locators.DYNAMIC_CATALOG).click()
     expect(home_page.page.locator(Home_page_locators.LAZY_LOAD)).to_be_hidden()
 
+def test_logout(home_page):
+    home_page.log_out()
+    expect(home_page.page.locator(Login_page_locators.Login_page_locators.LOGIN_BUTTON)).to_be_visible()
 
+@pytest.mark.parametrize(
+    "submenu_locator, expected_title",
+    login_data.SUBMENU_OPTIONS,
+    ids=["lazy_load", "spinner", "slider"],
+)
+def test_dynamic_submenu_redirection(home_page, submenu_locator, expected_title):
+    home_page.click_dynamic_submenu(submenu_locator)
+    title = home_page.page.locator(Home_page_locators.HOMEPAGE_TITLE)
+    expect(title).to_have_text(expected_title)
+
+def test_dynamic_submenu_items(home_page):
+    actual_items = home_page.get_dynamic_elements()
+    assert actual_items == login_data.SUBMENU_NAMES
+
+def test_log_out(home_page):
+    home_page.log_out()
+
+
+def test_about_us_page(home_page):
+    home_page.about_us()
+    expect(home_page.page).to_have_url(about_url)
+    home_page.page.go_back()
+    expect(home_page.page).to_have_url(back_url)
 
 
 

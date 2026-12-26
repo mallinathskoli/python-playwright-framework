@@ -18,13 +18,8 @@ class Home_page_locators:
     CART_BADGE = "[data-test='shopping-cart-badge']"
     SORT_DROPDOWN = "[data-test='product-sort-container']"
     MENU_ITEMS_CLOSE = ("button", "Close Menu")
-        #"#react-burger-cross-btn"
 
     LAZY_LOAD = "[data-test='dynamic-catalog-lazy-load-link']"
     SPINNER = "[data-test='dynamic-catalog-spinner-link']"
     SLIDER = "[data-test='dynamic-catalog-slider-link']"
-
-
-
-
 

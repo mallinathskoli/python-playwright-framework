@@ -34,6 +34,9 @@ def logged_in_page(page, base_page):
 def home_page(page, logged_in_page):
     return Homepage(page)
 
+@pytest.fixture()
+def about_us(home_page):
+    return about
 
 
 

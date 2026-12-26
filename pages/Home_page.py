@@ -27,18 +27,22 @@ class Homepage:
         self.open_menu()
         self.page.locator(Home_page_locators.DYNAMIC_CATALOG).click()
 
-    def get_dynamic_element_count(self):
+    def click_dynamic_submenu(self, submenu_locator):
+        self.expand_dynamic_catalog()
+        self.page.locator(submenu_locator).click()
+
+    def get_dynamic_elements(self):
         self.expand_dynamic_catalog()
         return self.page.locator(Home_page_locators.DYNAMIC_SUBMENU_ITEMS).all_inner_texts()
 
-    def click_dynamic_submenu_item(self, locator):
-        self.expand_dynamic_catalog()
-        self.page.locator(locator).click()
+    def log_out(self):
+        self.open_menu()
+        self.page.locator(Home_page_locators.LOGOUT).click()
 
 
-
-
-
+    def about_us(self):
+        self.open_menu()
+        self.page.locator(Home_page_locators.ABOUT).click()
 
 
 
