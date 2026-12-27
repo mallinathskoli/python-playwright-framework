@@ -5,6 +5,7 @@ ONESIE = "Sauce Labs Onesie"
 RED_SHIRT = "Test.allTheThings() T-Shirt (Red)"
 BACKPACK = "Sauce Labs Backpack"
 FLEECE = "Sauce Labs Fleece Jacket"
+
 PRODUCTS = [BIKE_LIGHT, BOLT_SHIRT, ONESIE, RED_SHIRT, BACKPACK, FLEECE]
 
 IMAGES = {

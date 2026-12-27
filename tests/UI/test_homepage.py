@@ -7,6 +7,7 @@ from config.config import lazy_load_title, about_url, back_url
 from locators import Login_page_locators
 from locators.Home_page_locators import Home_page_locators
 from testdata.home_page_data import SUBMENU_OPTIONS, SUBMENU_NAMES
+from testdata.shop_data import BACKPACK, ONESIE
 
 
 def test_home_page_title(home_page):
@@ -58,10 +59,7 @@ def test_about_us_page(home_page):
     home_page.page.go_back()
     expect(home_page.page).to_have_url(back_url)
 
-@pytest.mark.parametrize("product_name", [
-    "Sauce Labs Backpack",
-    "Sauce Labs Onesie",
-])
+@pytest.mark.parametrize("product_name", [BACKPACK, ONESIE])
 def test_open_product(home_page, product_name):
     home_page.click_product(product_name)
     title = home_page.page.locator(Home_page_locators.PRODUCT_NAMES)

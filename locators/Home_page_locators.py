@@ -28,6 +28,8 @@ class Home_page_locators:
         PRODUCT_CARDS = "[data-test='inventory-item']"
         PRODUCT_NAMES = "[data-test='inventory-item-name']"
         PRODUCT_PRICES = "[data-test='inventory-item-price']"
+        PRODUCT_DESCRIPTION = "[data-test='inventory-item-desc']"
+        PRODUCT_IMAGE = "img"
 
 
 
