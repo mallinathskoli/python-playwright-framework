@@ -6,6 +6,7 @@ from playwright.sync_api import expect
 from config.config import lazy_load_title, about_url, back_url
 from locators import Login_page_locators
 from locators.Home_page_locators import Home_page_locators
+from testdata.home_page_data import SUBMENU_OPTIONS, SUBMENU_NAMES
 
 
 def test_home_page_title(home_page):
@@ -36,7 +37,7 @@ def test_logout(home_page):
 
 @pytest.mark.parametrize(
     "submenu_locator, expected_title",
-    home_page.SUBMENU_OPTIONS,
+    SUBMENU_OPTIONS,
     ids=["lazy_load", "spinner", "slider"],
 )
 def test_dynamic_submenu_redirection(home_page, submenu_locator, expected_title):
@@ -46,7 +47,7 @@ def test_dynamic_submenu_redirection(home_page, submenu_locator, expected_title)
 
 def test_dynamic_submenu_items(home_page):
     actual_items = home_page.get_dynamic_elements()
-    assert actual_items == home_page.SUBMENU_NAMES
+    assert actual_items == SUBMENU_NAMES
 
 def test_log_out(home_page):
     home_page.log_out()

@@ -58,8 +58,8 @@ class Homepage:
     def add_to_cart(self, product_name):
         card = self.page.locator(Home_page_locators.PRODUCT_CARDS).filter(has=self.page.get_by_text(product_name, exact=True))
         card.get_by_role(
-            Cart_page_locators.BUTTON_ROLE,
-            name=Cart_page_locators.ADD_TO_CART_NAME,
+            Cart_page_locators.Cart_Locators.BUTTON_ROLE,
+            name=Cart_page_locators.Cart_Locators.ADD_TO_CART_NAME,
         ).click()
 
 
