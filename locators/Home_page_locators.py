@@ -1,7 +1,7 @@
 from typing import Literal
 
 
-class Home_page_locators:
+class Home_locators:
         # Header
         HOMEPAGE_TITLE = "[data-test='title']"
         SHOPPING_CART = "[data-test='shopping-cart-link']"

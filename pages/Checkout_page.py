@@ -1,17 +1,21 @@
+from locators import Checkout_page_locators
+
+C = Checkout_page_locators.Checkout_Locators
+
 class CheckoutPage:
     def __init__(self, page):
         self.page = page
-        self.first_name = page.locator('[data-test="firstName"]')
-        self.last_name = page.locator('[data-test="lastName"]')
-        self.postal_code = page.locator('[data-test="postalCode"]')
-        self.continue_button = page.locator('[data-test="continue"]')
-        self.finish_button = page.locator('[data-test="finish"]')
-        self.error = page.locator('[data-test="error"]')
-        self.prices = page.locator('[data-test="inventory-item-price"]')
-        self.item_total = page.locator('[data-test="subtotal-label"]')
-        self.tax = page.locator('[data-test="tax-label"]')
-        self.total = page.locator('[data-test="total-label"]')
-        self.complete_header = page.locator('[data-test="complete-header"]')
+        self.first_name = page.locator(C.FIRST_NAME)
+        self.last_name = page.locator(C.LAST_NAME)
+        self.postal_code = page.locator(C.POSTAL_CODE)
+        self.continue_button = page.locator(C.CONTINUE)
+        self.finish_button = page.locator(C.FINISH)
+        self.error = page.locator(C.ERROR)
+        self.prices = page.locator(C.ITEM_PRICES)
+        self.item_total = page.locator(C.ITEM_TOTAL)
+        self.tax = page.locator(C.TAX)
+        self.total = page.locator(C.TOTAL)
+        self.complete_header = page.locator(C.SUCCESS_STATE)
 
     def fill_info(self, first, last, zip_code):
         self.first_name.fill(first)
