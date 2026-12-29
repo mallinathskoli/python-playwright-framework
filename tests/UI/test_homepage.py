@@ -9,7 +9,7 @@ from testdata.shop_data import BACKPACK, ONESIE
 
 
 def test_home_page_title(home_page):
-    heading = home_page.get_homepage_title()
+    heading = home_page.get_homepage_title().text_content()
     assert heading == "Products"
 
 def test_menu_open_close(home_page):

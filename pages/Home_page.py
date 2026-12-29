@@ -10,7 +10,7 @@ class Homepage:
         self.page = page
 
     def get_homepage_title(self):
-        return self.page.locator(Home_locators.HOMEPAGE_TITLE).text_content()
+        return self.page.locator(Home_locators.HOMEPAGE_TITLE)
 
     def open_menu(self):
         self.page.locator(Home_locators.HOMEPAGE_MENU).click()

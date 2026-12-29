@@ -1,5 +1,3 @@
-from typing import Literal
-
 
 class Home_locators:
         # Header
@@ -29,7 +27,10 @@ class Home_locators:
         PRODUCT_NAMES = "[data-test='inventory-item-name']"
         PRODUCT_PRICES = "[data-test='inventory-item-price']"
         PRODUCT_DESCRIPTION = "[data-test='inventory-item-desc']"
-        PRODUCT_IMAGE = "img"
+        PRODUCT_IMAGE = ".inventory_item_img img"
 
-
+        PAGE_TITLE = '[data-test="title"]'
+        INVENTORY_ITEMS = '[data-test="inventory-item"]'
+        PRODUCT_IMAGES = '.inventory_item_img img'
+        MENU_BUTTON = '#react-burger-menu-btn'
 

@@ -1,3 +1,5 @@
+from playwright.sync_api import expect
+
 from locators import Cart_page_locators, Checkout_page_locators, Home_page_locators
 
 C=Cart_page_locators.Cart_Locators
@@ -6,14 +8,17 @@ D =Home_page_locators.Home_locators
 
 
 class InventoryPage:
+
     def __init__(self, page):
         self.page = page
-        self.items = page.locator('[data-test="inventory-item"]')
-        self.names = page.locator('[data-test="inventory-item-name"]')
-        self.prices = page.locator('[data-test="inventory-item-price"]')
-        self.sort_dropdown = page.locator('[data-test="product-sort-container"]')
-        self.cart_badge = page.locator('[data-test="shopping-cart-badge"]')
-        self.cart_link = page.locator('[data-test="shopping-cart-link"]')
+        self.items = page.locator(D.PRODUCT_CARDS)
+        self.names = page.locator(D.PRODUCT_NAMES)
+        self.prices = page.locator(D.PRODUCT_PRICES)
+        self.sort_dropdown = page.locator(D.SORT_DROPDOWN)
+        self.cart_badge = page.locator(D.CART_BADGE)
+        self.cart_link = page.locator(D.SHOPPING_CART)
+        self.product_images = page.locator(D.PRODUCT_IMAGE)
+        self.page_title = self.page.locator(D.PAGE_TITLE)
 
     def card(self, name):
         return self.items.filter(has=self.page.get_by_text(name, exact=True))
@@ -28,7 +33,13 @@ class InventoryPage:
         self.add_button(name).click()
 
     def remove(self, name):
-        self.remove_button(name).click()
+        button = self.remove_button(name)
+
+        expect(button).to_be_visible()
+        button.click()
+
+        expect(self.add_button(name)).to_be_visible()
+
 
     def price_of(self, name):
         return self.card(name).locator(H.ITEM_PRICES).inner_text()
@@ -49,7 +60,25 @@ class InventoryPage:
         return self.names.all_inner_texts()
 
     def all_prices(self):
-        return [float(p.replace("$", "")) for p in self.prices.all_inner_texts()]
+        prices = []
+
+        for p in self.prices.all_inner_texts():
+            prices.append(float(p.replace("$", "")))
+
+        return prices
 
     def open_cart(self):
         self.cart_link.click()
+
+
+    def all_image_sources(self):
+        print("Image count:", self.product_images.count())
+
+        return [
+            image.get_attribute("src")
+            for image in self.product_images.all()
+        ]
+
+
+    def get_all_items(self):
+        return self.items

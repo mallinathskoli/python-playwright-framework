@@ -5,5 +5,3 @@ class Login_page_locators:
     PASSWORD_INPUT = "[data-test = 'password']"
     LOGIN_BUTTON = "[data-test='login-button']"
     ERROR_MESSAGE = '[data-test="error"]'
-
-

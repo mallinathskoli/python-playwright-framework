@@ -39,7 +39,7 @@ def cart_page(page, home_page):
     return CartPage(page)
 
 @pytest.fixture()
-def inventory(home_page,page):
+def inventory(logged_in_page,page):
     return InventoryPage(page)
 
 @pytest.fixture()
@@ -53,3 +53,4 @@ def menu(page, home_page):
 @pytest.fixture()
 def product_page(page, home_page):
     return ProductPage(page)
+
