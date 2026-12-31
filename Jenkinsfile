@@ -42,7 +42,7 @@ pipeline {
                 sh '''
                     echo "Creating Python virtual environment..."
 
-                    /Library/Frameworks/Python.framework/Versions/3.12/bin/python3 -m venv .venv
+                    /Library/Frameworks/Python.framework/Versions/3.12/bin/python3 -m venv --clear .venv
 
                     echo "Python version:"
                     .venv/bin/python --version
