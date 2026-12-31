@@ -2,18 +2,18 @@ import pytest
 from playwright.sync_api import expect
 
 from config.config import after_login_title
-from locators import Home_page_locators
-from locators.Login_page_locators import Login_page_locators
 from testdata import login_data
+from locators.common_locators import HeaderLocators
+from locators.login_locators import LoginLocators
 
 def test_valid_login(base_page,logged_in_page):
     base_page.navigate()
-    logged_in_page.login(Login_page_locators.USERNAME_INPUT,
+    logged_in_page.login(LoginLocators.USERNAME,
                     login_data.VALID_USER["username"],
-                    Login_page_locators.PASSWORD_INPUT,
+                    LoginLocators.PASSWORD,
                     login_data.VALID_USER["password"],
-                    Login_page_locators.LOGIN_BUTTON)
-    title = logged_in_page.page.locator(Home_page_locators.Home_locators.HOMEPAGE_TITLE)
+                    LoginLocators.LOGIN_BUTTON)
+    title = logged_in_page.page.locator(HeaderLocators.TITLE)
     expect(title).to_have_text(after_login_title)
 
 @pytest.mark.parametrize(
@@ -23,20 +23,11 @@ def test_valid_login(base_page,logged_in_page):
 
 def test_invalid_login(base_page, login_page, username, password, error_message):
     base_page.navigate()
-    login_page.login(Login_page_locators.USERNAME_INPUT,
+    login_page.login(LoginLocators.USERNAME,
                      username,
-                     Login_page_locators.PASSWORD_INPUT,
+                     LoginLocators.PASSWORD,
                      password,
-                     Login_page_locators.LOGIN_BUTTON
+                     LoginLocators.LOGIN_BUTTON
                      )
-    error = login_page.page.locator(Login_page_locators.ERROR_MESSAGE)
+    error = login_page.page.locator(LoginLocators.ERROR)
     expect(error).to_contain_text(error_message)
-
-
-
-
-
-
-
-
-

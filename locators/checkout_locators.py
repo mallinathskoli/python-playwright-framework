@@ -10,7 +10,7 @@ class Checkout_Locators:
     ERROR = "[data-test='error']"
     ERROR_CROSS_BUTTON = "[data-test='error-button']"
 
-    # Checkout overview
+    # Checkout overviewthe
     CHECKOUT_ITEM_NAME = "[data-test='inventory-item-name']"
     ITEM_PRICES = "[data-test='inventory-item-price']"
     ITEM_TOTAL = "[data-test='subtotal-label']"

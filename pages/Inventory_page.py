@@ -1,33 +1,38 @@
 from playwright.sync_api import expect
 
-from locators import Cart_page_locators, Checkout_page_locators, Home_page_locators
+from locators import inventory_locators, menu_locators, common_locators, cart_locators, checkout_locators
+from locators.common_locators import HeaderLocators, ItemLocators
+from locators.inventory_locators import InventoryLocators
 
-C=Cart_page_locators.Cart_Locators
-H =Checkout_page_locators.Checkout_Locators
-D =Home_page_locators.Home_locators
+C=checkout_locators.Checkout_Locators
+D=cart_locators.CartLocators
+E=common_locators.HeaderLocators
+F=common_locators.ItemLocators
+M=menu_locators.MenuLocators
+I=inventory_locators.InventoryLocators
 
 
 class InventoryPage:
 
     def __init__(self, page):
         self.page = page
-        self.items = page.locator(D.PRODUCT_CARDS)
-        self.names = page.locator(D.PRODUCT_NAMES)
-        self.prices = page.locator(D.PRODUCT_PRICES)
-        self.sort_dropdown = page.locator(D.SORT_DROPDOWN)
-        self.cart_badge = page.locator(D.CART_BADGE)
-        self.cart_link = page.locator(D.SHOPPING_CART)
-        self.product_images = page.locator(D.PRODUCT_IMAGE)
-        self.page_title = self.page.locator(D.PAGE_TITLE)
+        self.items = page.locator(I.CARD)
+        self.names = page.locator(F.NAME)
+        self.prices = page.locator(F.PRICE)
+        self.sort_dropdown = page.locator(I.SORT_DROPDOWN)
+        self.cart_badge = page.locator(E.CART_BADGE)
+        self.cart_link = page.locator(E.CART_LINK)
+        self.product_images = page.locator(I.CARD_IMAGE)
+        self.page_title = self.page.locator(E.TITLE)
 
     def card(self, name):
         return self.items.filter(has=self.page.get_by_text(name, exact=True))
 
     def add_button(self, name):
-        return self.card(name).get_by_role(C.BUTTON_ROLE, name=C.ADD_TO_CART_NAME)
+        return self.card(name).get_by_role(F.BUTTON_ROLE, name=ItemLocators.ADD_TO_CART_NAME)
 
     def remove_button(self, name):
-        return self.card(name).get_by_role(C.BUTTON_ROLE, name=C.REMOVE_NAME)
+        return self.card(name).get_by_role(F.BUTTON_ROLE, name=ItemLocators.REMOVE_NAME)
 
     def add(self, name):
         self.add_button(name).click()
@@ -42,13 +47,13 @@ class InventoryPage:
 
 
     def price_of(self, name):
-        return self.card(name).locator(H.ITEM_PRICES).inner_text()
+        return self.card(name).locator(F.PRICE).inner_text()
 
     def description_of(self, name):
-        return self.card(name).locator(H.ITEM_DESC).inner_text()
+        return self.card(name).locator(F.DESCRIPTION).inner_text()
 
     def image_of(self, name):
-        return self.card(name).locator(D.PRODUCT_IMAGE)
+        return self.card(name).locator(I.CARD_IMAGE)
 
     def open_product(self, name):
         self.names.get_by_text(name, exact=True).click()

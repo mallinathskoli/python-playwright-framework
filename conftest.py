@@ -1,5 +1,4 @@
 import pytest
-from locators.Login_page_locators import Login_page_locators
 from pages.Base_page import BasePage
 from pages.Cart_page import CartPage
 from pages.Checkout_page import CheckoutPage
@@ -9,6 +8,7 @@ from pages.Login_page import LoginPage
 from pages.Menu import Menu_list
 from pages.Product_page import ProductPage
 from testdata import login_data
+from locators.login_locators import LoginLocators
 
 @pytest.fixture()
 def base_page(page):
@@ -23,11 +23,11 @@ def login_page(page):
 def logged_in_page(page, base_page):
     base_page.navigate()
     logged_in = LoginPage(page)
-    logged_in.login(Login_page_locators.USERNAME_INPUT,
+    logged_in.login(LoginLocators.USERNAME,
                     login_data.VALID_USER["username"],
-                    Login_page_locators.PASSWORD_INPUT,
+                    LoginLocators.PASSWORD,
                     login_data.VALID_USER["password"],
-                    Login_page_locators.LOGIN_BUTTON)
+                    LoginLocators.LOGIN_BUTTON)
     return logged_in
 
 @pytest.fixture()
@@ -53,4 +53,3 @@ def menu(page, home_page):
 @pytest.fixture()
 def product_page(page, home_page):
     return ProductPage(page)
-

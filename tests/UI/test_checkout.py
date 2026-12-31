@@ -1,6 +1,5 @@
 import pytest
 from playwright.sync_api import expect
-
 from conftest import inventory
 from testdata.shop_data import CHECKOUT_ERRORS, BACKPACK, CUSTOMER, BIKE_LIGHT, ONESIE
 

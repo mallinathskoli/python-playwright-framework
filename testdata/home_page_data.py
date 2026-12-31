@@ -1,10 +1,9 @@
-from locators import Home_page_locators
+from locators.menu_locators import MenuLocators
 
 SUBMENU_OPTIONS = [
-    (Home_page_locators.Home_locators.LAZY_LOAD, "Dynamic Catalog - Lazy Load"),
-    (Home_page_locators.Home_locators.SPINNER, "Dynamic Catalog - Spinner"),
-    (Home_page_locators.Home_locators.SLIDER, "Dynamic Catalog - Slider"),
+    (MenuLocators.LAZY_LOAD, "Dynamic Catalog - Lazy Load"),
+    (MenuLocators.SPINNER, "Dynamic Catalog - Spinner"),
+    (MenuLocators.SLIDER, "Dynamic Catalog - Slider"),
 ]
 
 SUBMENU_NAMES = ["Lazy Load", "Spinner", "Slider"]
-

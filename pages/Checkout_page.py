@@ -1,6 +1,11 @@
-from locators import Checkout_page_locators
+from locators import checkout_locators, cart_locators, common_locators
+from locators.common_locators import ItemLocators
 
-C = Checkout_page_locators.Checkout_Locators
+
+C=checkout_locators.Checkout_Locators
+D=cart_locators.CartLocators
+E=common_locators.HeaderLocators
+F=common_locators.ItemLocators
 
 class CheckoutPage:
     def __init__(self, page):
@@ -11,7 +16,7 @@ class CheckoutPage:
         self.continue_button = page.locator(C.CONTINUE)
         self.finish_button = page.locator(C.FINISH)
         self.error = page.locator(C.ERROR)
-        self.prices = page.locator(C.ITEM_PRICES)
+        self.prices = page.locator(ItemLocators.PRICE)
         self.item_total = page.locator(C.ITEM_TOTAL)
         self.tax = page.locator(C.TAX)
         self.total = page.locator(C.TOTAL)

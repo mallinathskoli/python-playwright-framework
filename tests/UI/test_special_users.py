@@ -2,21 +2,21 @@ import pytest
 from playwright.sync_api import expect
 
 from conftest import login_page, inventory
-from locators import Login_page_locators
 from pages.Inventory_page import InventoryPage
 from testdata import login_data
 from testdata.login_data import LOCKED_OUT_USER
 from testdata.shop_data import BACKPACK, PRODUCTS
+from locators.login_locators import LoginLocators
 
 
 def test_locked_user(base_page,login_page):
     base_page.navigate()
-    login_page.login(Login_page_locators.Login_page_locators.USERNAME_INPUT,
+    login_page.login(LoginLocators.USERNAME,
                     login_data.LOCKED_OUT_USER["username"],
-                    Login_page_locators.Login_page_locators.PASSWORD_INPUT,
+                    LoginLocators.PASSWORD,
                     login_data.LOCKED_OUT_USER["password"],
-                    Login_page_locators.Login_page_locators.LOGIN_BUTTON)
-    error_message = login_page.page.locator(Login_page_locators.Login_page_locators.ERROR_MESSAGE)
+                    LoginLocators.LOGIN_BUTTON)
+    error_message = login_page.page.locator(LoginLocators.ERROR)
     expect(error_message).to_have_text(LOCKED_OUT_USER['error'])
 
 def test_problem_user_images(login_page, base_page):
@@ -24,11 +24,11 @@ def test_problem_user_images(login_page, base_page):
     base_page.navigate()
 
     login_page.login(
-        Login_page_locators.Login_page_locators.USERNAME_INPUT,
+        LoginLocators.USERNAME,
         login_data.PROBLEM_USER["username"],
-        Login_page_locators.Login_page_locators.PASSWORD_INPUT,
+        LoginLocators.PASSWORD,
         login_data.PROBLEM_USER["password"],
-        Login_page_locators.Login_page_locators.LOGIN_BUTTON
+        LoginLocators.LOGIN_BUTTON
     )
 
     inventory = InventoryPage(login_page.page)
@@ -49,11 +49,11 @@ def test_problem_user_add_remove_cart(login_page, base_page, inventory):
     base_page.navigate()
 
     login_page.login(
-            Login_page_locators.Login_page_locators.USERNAME_INPUT,
+            LoginLocators.USERNAME,
             login_data.PROBLEM_USER["username"],
-            Login_page_locators.Login_page_locators.PASSWORD_INPUT,
+            LoginLocators.PASSWORD,
             login_data.PROBLEM_USER["password"],
-            Login_page_locators.Login_page_locators.LOGIN_BUTTON
+            LoginLocators.LOGIN_BUTTON
         )
 
     inventory.add(BACKPACK)
@@ -67,11 +67,11 @@ def test_performance_user_inventory(login_page, base_page, inventory, home_page)
     base_page.navigate()
 
     login_page.login(
-        Login_page_locators.Login_page_locators.USERNAME_INPUT,
+        LoginLocators.USERNAME,
         login_data.PERFORMANCE_GLITCH_USER["username"],
-        Login_page_locators.Login_page_locators.PASSWORD_INPUT,
+        LoginLocators.PASSWORD,
         login_data.PERFORMANCE_GLITCH_USER["password"],
-        Login_page_locators.Login_page_locators.LOGIN_BUTTON
+        LoginLocators.LOGIN_BUTTON
     )
 
     expect(home_page.get_homepage_title()).to_have_text(
@@ -88,11 +88,11 @@ def test_performance_user_add_to_cart(login_page, base_page, inventory):
     base_page.navigate()
 
     login_page.login(
-        Login_page_locators.Login_page_locators.USERNAME_INPUT,
+        LoginLocators.USERNAME,
         login_data.PERFORMANCE_GLITCH_USER["username"],
-        Login_page_locators.Login_page_locators.PASSWORD_INPUT,
+        LoginLocators.PASSWORD,
         login_data.PERFORMANCE_GLITCH_USER["password"],
-        Login_page_locators.Login_page_locators.LOGIN_BUTTON
+        LoginLocators.LOGIN_BUTTON
     )
 
     inventory.add(BACKPACK)
@@ -105,11 +105,11 @@ def test_visual_user_images_and_layout(
     base_page.navigate()
 
     login_page.login(
-        Login_page_locators.Login_page_locators.USERNAME_INPUT,
+        LoginLocators.USERNAME,
         login_data.VISUAL_USER["username"],
-        Login_page_locators.Login_page_locators.PASSWORD_INPUT,
+        LoginLocators.PASSWORD,
         login_data.VISUAL_USER["password"],
-        Login_page_locators.Login_page_locators.LOGIN_BUTTON
+        LoginLocators.LOGIN_BUTTON
     )
 
     expect(home_page.get_homepage_title()).to_have_text(
@@ -137,11 +137,11 @@ def test_visual_user_sorting(login_page, base_page, inventory, home_page
     base_page.navigate()
 
     login_page.login(
-        Login_page_locators.Login_page_locators.USERNAME_INPUT,
+        LoginLocators.USERNAME,
         login_data.VISUAL_USER["username"],
-        Login_page_locators.Login_page_locators.PASSWORD_INPUT,
+        LoginLocators.PASSWORD,
         login_data.VISUAL_USER["password"],
-        Login_page_locators.Login_page_locators.LOGIN_BUTTON
+        LoginLocators.LOGIN_BUTTON
     )
 
 
