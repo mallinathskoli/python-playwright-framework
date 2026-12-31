@@ -1,8 +1,9 @@
 import pytest
 from playwright.sync_api import expect
-
 from conftest import login_page, inventory
+from pages import Login_page
 from pages.Inventory_page import InventoryPage
+from pages.Product_page import ProductPage
 from testdata import login_data
 from testdata.login_data import LOCKED_OUT_USER
 from testdata.shop_data import BACKPACK, PRODUCTS
@@ -62,6 +63,22 @@ def test_problem_user_add_remove_cart(login_page, base_page, inventory):
     inventory.remove(BACKPACK)
     expect(inventory.cart_badge).to_have_count(0)
 
+@pytest.mark.parametrize("name", PRODUCTS)
+def test_problem_user_product_detail_mismatch(
+        name, problem_user_page
+):
+    inventory = InventoryPage(problem_user_page)
+    product_page = ProductPage(problem_user_page)
+
+    expect(inventory.page_title).to_be_visible()
+
+    inventory.open_product(name)
+
+    expect(product_page.page.locator(
+        "[data-test='back-to-products']"
+    )).to_be_visible()
+
+    expect(product_page.name).to_have_text(name)
 
 def test_performance_user_inventory(login_page, base_page, inventory, home_page):
     base_page.navigate()

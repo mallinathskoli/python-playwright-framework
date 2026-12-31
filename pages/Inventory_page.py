@@ -17,7 +17,7 @@ class InventoryPage:
     def __init__(self, page):
         self.page = page
         self.items = page.locator(I.CARD)
-        self.names = page.locator(F.NAME)
+        self.names = page.locator(F.DETAIL_NAME)
         self.prices = page.locator(F.PRICE)
         self.sort_dropdown = page.locator(I.SORT_DROPDOWN)
         self.cart_badge = page.locator(E.CART_BADGE)
@@ -56,7 +56,15 @@ class InventoryPage:
         return self.card(name).locator(I.CARD_IMAGE)
 
     def open_product(self, name):
-        self.names.get_by_text(name, exact=True).click()
+        card = self.card(name)
+        link = card.locator("[data-test$='title-link']")
+
+        print("Product:", name)
+        print("Card count:", card.count())
+        print("Title link count:", link.count())
+        print("Title link visible:", link.is_visible() if link.count() == 1 else "Not unique")
+
+        link.click()
 
     def sort_by(self, value):
         self.sort_dropdown.select_option(value)

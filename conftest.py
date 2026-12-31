@@ -1,4 +1,6 @@
 import pytest
+
+from pages import Login_page
 from pages.Base_page import BasePage
 from pages.Cart_page import CartPage
 from pages.Checkout_page import CheckoutPage
@@ -53,3 +55,20 @@ def menu(page, home_page):
 @pytest.fixture()
 def product_page(page, home_page):
     return ProductPage(page)
+
+@pytest.fixture
+def problem_user_page(page):
+    base_page = BasePage(page)
+    login_page = LoginPage(page)
+
+    base_page.navigate()
+
+    login_page.login(
+        Login_page.LoginLocators.USERNAME,
+        login_data.PROBLEM_USER["username"],
+        Login_page.LoginLocators.PASSWORD,
+        login_data.PROBLEM_USER["password"],
+        Login_page.LoginLocators.LOGIN_BUTTON
+    )
+
+    return page

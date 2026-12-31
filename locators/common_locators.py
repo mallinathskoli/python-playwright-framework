@@ -7,6 +7,7 @@ class HeaderLocators:
 class ItemLocators:
     """Product fields shared by inventory, detail, cart and checkout pages."""
     NAME = "[data-test='inventory-item-name']"
+    DETAIL_NAME = "[data-test='inventory-item-name']"
     DESCRIPTION = "[data-test='inventory-item-desc']"
     PRICE = "[data-test='inventory-item-price']"
     BUTTON_ROLE = "button"

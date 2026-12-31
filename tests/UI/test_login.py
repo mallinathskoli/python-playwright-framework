@@ -6,15 +6,16 @@ from testdata import login_data
 from locators.common_locators import HeaderLocators
 from locators.login_locators import LoginLocators
 
-def test_valid_login(base_page,logged_in_page):
+def test_valid_login(base_page,login_page):
     base_page.navigate()
-    logged_in_page.login(LoginLocators.USERNAME,
+    login_page.login(LoginLocators.USERNAME,
                     login_data.VALID_USER["username"],
                     LoginLocators.PASSWORD,
                     login_data.VALID_USER["password"],
                     LoginLocators.LOGIN_BUTTON)
-    title = logged_in_page.page.locator(HeaderLocators.TITLE)
-    expect(title).to_have_text(after_login_title)
+    expect(
+        login_page.page.locator(HeaderLocators.TITLE)
+    ).to_have_text(after_login_title)
 
 @pytest.mark.parametrize(
     "username, password, error_message",
