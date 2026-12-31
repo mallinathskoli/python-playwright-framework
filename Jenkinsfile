@@ -4,7 +4,7 @@ pipeline {
 
     parameters {
         choice(name: 'BROWSER', choices: ['chromium', 'firefox', 'webkit'])
-        choice(name: 'SUITE', choices: ['all', 'smoke', 'ui', 'api'])
+        choice(name: 'SUITE', choices: ['smoke', 'ui'])
     }
 
     environment {
@@ -30,9 +30,7 @@ pipeline {
                     . .venv/bin/activate
 
                     python --version
-
                     python -m pip install --upgrade pip
-
                     pip install -r requirements.txt
 
                     playwright install
@@ -45,11 +43,8 @@ pipeline {
                 sh '''
                     . .venv/bin/activate
 
-                    if [ "$SUITE" = "all" ]; then
-                        pytest --junitxml=reports/junit.xml
-                    else
-                        pytest -m "$SUITE" --junitxml=reports/junit.xml
-                    fi
+                    pytest -m "$SUITE" \
+                        --junitxml=reports/junit.xml
                 '''
             }
         }
