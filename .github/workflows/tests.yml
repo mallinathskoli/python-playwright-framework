@@ -1,0 +1,32 @@
+name: Tests
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      BASE_URL: https://www.saucedemo.com/
+      LOGIN_TITLE: Swag Labs
+      LOGGED_IN_TITLE: Products
+      ABOUT_URL: https://saucelabs.com/
+      BACK_URL: https://www.saucedemo.com/inventory.html
+      FIRSTNAME: Test
+      LASTNAME: User
+      POSTAL: "400001"
+      SUCCESS_STATE: Thank you for your order!
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: playwright install --with-deps chromium
+      - run: pytest
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: test-output
+          path: |
+            reports/
+            test-results/
+            allure-results/
