@@ -25,9 +25,11 @@ pipeline {
                 sh '''
                     mkdir -p reports
 
-                    python3 -m venv .venv
+                    /Library/Frameworks/Python.framework/Versions/3.12/bin/python3 -m venv .venv
 
                     . .venv/bin/activate
+
+                    python --version
 
                     python -m pip install --upgrade pip
 
@@ -35,6 +37,7 @@ pipeline {
 
                     playwright install
                 '''
+            }
     }
 }
 
