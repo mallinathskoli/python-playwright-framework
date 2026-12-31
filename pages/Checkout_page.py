@@ -1,11 +1,11 @@
 from locators import checkout_locators, cart_locators, common_locators
 from locators.common_locators import ItemLocators
 
+C = checkout_locators.Checkout_Locators
+D = cart_locators.CartLocators
+E = common_locators.HeaderLocators
+F = common_locators.ItemLocators
 
-C=checkout_locators.Checkout_Locators
-D=cart_locators.CartLocators
-E=common_locators.HeaderLocators
-F=common_locators.ItemLocators
 
 class CheckoutPage:
     def __init__(self, page):

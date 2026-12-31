@@ -5,16 +5,17 @@ from locators.common_locators import HeaderLocators, ItemLocators
 from locators.inventory_locators import InventoryLocators
 from locators.menu_locators import MenuLocators
 
-C=checkout_locators.Checkout_Locators
-D=cart_locators.CartLocators
-E=common_locators.HeaderLocators
-F=common_locators.ItemLocators
-M=menu_locators.MenuLocators
-I=inventory_locators.InventoryLocators
+C = checkout_locators.Checkout_Locators
+D = cart_locators.CartLocators
+E = common_locators.HeaderLocators
+F = common_locators.ItemLocators
+M = menu_locators.MenuLocators
+I = inventory_locators.InventoryLocators
+
 
 class Homepage:
 
-    def __init__(self, page:Page):
+    def __init__(self, page: Page):
         self.page = page
 
     def get_homepage_title(self):
@@ -58,7 +59,7 @@ class Homepage:
         products.wait_for()
         return products.all_inner_texts()
 
-    def click_product(self,product_name):
+    def click_product(self, product_name):
         products = self.page.locator(F.NAME)
         products.get_by_text(product_name, exact=True).click()
 
@@ -68,5 +69,3 @@ class Homepage:
             F.BUTTON_ROLE,
             name=F.ADD_TO_CART_NAME,
         ).click()
-
-

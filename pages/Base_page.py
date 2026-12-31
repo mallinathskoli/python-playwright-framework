@@ -1,15 +1,15 @@
 from playwright.sync_api import Page
 
-from config.config import BaseUrl
+from config.config import BASE_URL
 
 
 class BasePage:
 
-    def __init__(self, page:Page):
+    def __init__(self, page: Page):
         self.page = page
 
     def navigate(self):
-        self.page.goto(BaseUrl)
+        self.page.goto(BASE_URL)
 
     def get_title(self):
         return self.page.title()
@@ -19,10 +19,3 @@ class BasePage:
 
     def get_homepage(self):
         return self.page.title()
-
-
-
-
-
-
-

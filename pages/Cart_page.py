@@ -1,13 +1,15 @@
 from playwright.sync_api import Page
-from config.config import last_name, first_name, postal_code
+
+from config.config import FIRSTNAME, LASTNAME, POSTAL
 from locators import checkout_locators, cart_locators, common_locators
 from locators.cart_locators import CartLocators
 from locators.common_locators import HeaderLocators, ItemLocators
 
-C=checkout_locators.Checkout_Locators
-D=cart_locators.CartLocators
-E=common_locators.HeaderLocators
-F=common_locators.ItemLocators
+C = checkout_locators.Checkout_Locators
+D = cart_locators.CartLocators
+E = common_locators.HeaderLocators
+F = common_locators.ItemLocators
+
 
 class CartPage:
 
@@ -32,9 +34,9 @@ class CartPage:
 
     def checkout_item(self):
         self.page.locator(CartLocators.CHECKOUT_BUTTON).click()
-        self.page.locator(C.FIRST_NAME).fill(first_name)
-        self.page.locator(C.LAST_NAME).fill(last_name)
-        self.page.locator(C.POSTAL_CODE).fill(postal_code)
+        self.page.locator(C.FIRST_NAME).fill(FIRSTNAME)
+        self.page.locator(C.LAST_NAME).fill(LASTNAME)
+        self.page.locator(C.POSTAL_CODE).fill(POSTAL)
         self.page.locator(C.CONTINUE).click()
         self.page.locator(C.FINISH).click()
         self.page.locator(C.GENERATE_PDF).click()
@@ -43,7 +45,7 @@ class CartPage:
         return self.cart_item(name).locator(F.PRICE).inner_text()
 
     def remove(self, name):
-            self.remove_item(name)
+        self.remove_item(name)
 
     def checkout(self):
-            self.checkout_button.click()
+        self.checkout_button.click()

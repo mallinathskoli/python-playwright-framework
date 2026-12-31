@@ -1,5 +1,4 @@
-
-VALID_USER = { "username": "standard_user", "password": "secret_sauce"}
+VALID_USER = {"username": "standard_user", "password": "secret_sauce"}
 
 INVALID_USER = [
     ("locked_out_user", "secret_sauce", "Sorry, this user has been locked out."),
@@ -15,7 +14,7 @@ STANDARD_PASSWORD = "secret_sauce"
 LOCKED_OUT_USER = {
     "username": "locked_out_user",
     "password": STANDARD_PASSWORD,
-    "error":"Epic sadface: Sorry, this user has been locked out."
+    "error": "Epic sadface: Sorry, this user has been locked out."
 }
 
 PROBLEM_USER = {

@@ -3,6 +3,8 @@ from playwright.sync_api import expect
 from conftest import inventory
 from testdata.shop_data import CHECKOUT_ERRORS, BACKPACK, CUSTOMER, BIKE_LIGHT, ONESIE
 
+@pytest.mark.ui
+@pytest.mark.smoke
 def go_to_checkout(inventory, cart_page, *names):
     for name in names:
         inventory.add(name)
@@ -14,12 +16,15 @@ def go_to_checkout(inventory, cart_page, *names):
     CHECKOUT_ERRORS,
     ids=["no_first_name", "no_last_name", "no_postal_code"]
 )
+@pytest.mark.ui
+@pytest.mark.smoke
 def test_checkout_required_fields(inventory, cart_page, checkout, first, last, zip_code, message):
     go_to_checkout(inventory, cart_page, BACKPACK)
     checkout.submit_info(first, last, zip_code)
     expect(checkout.error).to_have_text(message)
 
-
+@pytest.mark.ui
+@pytest.mark.smoke
 def test_checkout_totals(inventory, cart_page, checkout):
     go_to_checkout(inventory, cart_page, BACKPACK, BIKE_LIGHT, ONESIE)
     checkout.submit_info(CUSTOMER["first"], CUSTOMER["last"], CUSTOMER["zip"])
@@ -29,7 +34,8 @@ def test_checkout_totals(inventory, cart_page, checkout):
     assert item_total == pytest.approx(checkout.sum_of_item_prices())
     assert checkout.get_total() == pytest.approx(item_total + checkout.get_tax())
 
-
+@pytest.mark.ui
+@pytest.mark.smoke
 def test_complete_order(inventory, cart_page, checkout):
     go_to_checkout(inventory, cart_page, BACKPACK)
     checkout.submit_info(CUSTOMER["first"], CUSTOMER["last"], CUSTOMER["zip"])

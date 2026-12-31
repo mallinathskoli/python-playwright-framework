@@ -1,5 +1,4 @@
 class Checkout_Locators:
-
     # Customer information
     FIRST_NAME = "[data-test='firstName']"
     LAST_NAME = "[data-test='lastName']"

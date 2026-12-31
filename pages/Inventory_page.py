@@ -4,12 +4,12 @@ from locators import inventory_locators, menu_locators, common_locators, cart_lo
 from locators.common_locators import HeaderLocators, ItemLocators
 from locators.inventory_locators import InventoryLocators
 
-C=checkout_locators.Checkout_Locators
-D=cart_locators.CartLocators
-E=common_locators.HeaderLocators
-F=common_locators.ItemLocators
-M=menu_locators.MenuLocators
-I=inventory_locators.InventoryLocators
+C = checkout_locators.Checkout_Locators
+D = cart_locators.CartLocators
+E = common_locators.HeaderLocators
+F = common_locators.ItemLocators
+M = menu_locators.MenuLocators
+I = inventory_locators.InventoryLocators
 
 
 class InventoryPage:
@@ -44,7 +44,6 @@ class InventoryPage:
         button.click()
 
         expect(self.add_button(name)).to_be_visible()
-
 
     def price_of(self, name):
         return self.card(name).locator(F.PRICE).inner_text()
@@ -83,7 +82,6 @@ class InventoryPage:
     def open_cart(self):
         self.cart_link.click()
 
-
     def all_image_sources(self):
         print("Image count:", self.product_images.count())
 
@@ -91,7 +89,6 @@ class InventoryPage:
             image.get_attribute("src")
             for image in self.product_images.all()
         ]
-
 
     def get_all_items(self):
         return self.items

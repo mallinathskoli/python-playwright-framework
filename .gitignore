@@ -13,3 +13,7 @@ test-results/
 .DS_Store
 
 .env
+
+allure-results/
+
+*.pyc
