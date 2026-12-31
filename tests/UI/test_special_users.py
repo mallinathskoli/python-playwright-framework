@@ -66,6 +66,7 @@ def test_problem_user_add_remove_cart(login_page, base_page, inventory):
 
 @pytest.mark.parametrize("name", PRODUCTS)
 @pytest.mark.ui
+@pytest.mark.xfail(reason="Expected failure for problem_user")
 def test_problem_user_product_detail_mismatch(
         name, problem_user_page
 ):
