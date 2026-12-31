@@ -18,15 +18,15 @@ from locators.login_locators import LoginLocators
 
 @pytest.fixture
 def page():
+    browser_name = os.getenv("BROWSER", "chromium")
+
     with sync_playwright() as p:
-
-        browser_name = os.getenv("BROWSER", "chromium")
-
         browser_type = getattr(p, browser_name)
 
         browser = browser_type.launch(headless=True)
 
-        page = browser.new_page()
+        context = browser.new_context()
+        page = context.new_page()
 
         yield page
 
