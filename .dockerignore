@@ -1,0 +1,6 @@
+.venv
+.git
+.env
+reports
+test-results
+allure-results
