@@ -4,7 +4,7 @@ pipeline {
 
     parameters {
         choice(name: 'BROWSER', choices: ['chromium', 'firefox', 'webkit'])
-        choice(name: 'SUITE', choices: ['ui or api', 'smoke', 'ui', 'api'])
+        choice(name: 'SUITE', choices: ['all', 'smoke', 'ui', 'api'])
     }
 
     environment {
@@ -38,14 +38,18 @@ pipeline {
                     playwright install
                 '''
             }
-    }
-}
+        }
 
         stage('Test') {
             steps {
                 sh '''
                     . .venv/bin/activate
-                    pytest -m "$SUITE" --junitxml=reports/junit.xml
+
+                    if [ "$SUITE" = "all" ]; then
+                        pytest --junitxml=reports/junit.xml
+                    else
+                        pytest -m "$SUITE" --junitxml=reports/junit.xml
+                    fi
                 '''
             }
         }
@@ -54,6 +58,7 @@ pipeline {
     post {
         always {
             junit allowEmptyResults: true, testResults: 'reports/junit.xml'
+
             archiveArtifacts artifacts: 'reports/**, test-results/**',
                              allowEmptyArchive: true
         }
