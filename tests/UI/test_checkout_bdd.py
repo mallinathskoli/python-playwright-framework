@@ -5,7 +5,7 @@ scenarios("features/checkout.feature")
 
 @given("I am logged in as a standard user")
 def logged_in(inventory):
-    pass  # the inventory fixture handles login
+    pass
 
 
 @when(parsers.parse('I add "{product}" to the cart'))
